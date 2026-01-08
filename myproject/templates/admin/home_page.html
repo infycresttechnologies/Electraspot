@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectraSpot | EV Charging Station</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+    }
+    header {
+      /* display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #020617; */
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px ;
+
+
+
+    }
+    .logo img {
+    height: 180px;        /* size control */
+    width: auto;
+    border-radius: 100px;
+
+}
+
+
+    nav a {
+      color: #ffffff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    nav a:hover { color: #22c55e; }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 40px;
+      background: linear-gradient(135deg, #020617, #064e3b);
+    }
+    .hero-text {
+      max-width: 550px;
+    }
+    .hero-text h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      color: #22c55e;
+    }
+    .hero-text p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+    .btn {
+      padding: 12px 25px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      margin-right: 15px;
+    }
+    .btn-primary {
+      background: #22c55e;
+      color: #022c22;
+      transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #22c55e;
+    }
+    .btn-primary:hover{
+      transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+
+    }
+   .btn-secondary:hover{
+    transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+    }
+    .card p{
+  color:#94a3b8;
+  font-size:14px;
+  line-height:1.5;
+}
+
+    .services {
+      padding: 60px 40px;
+      text-align: center;
+      background: #020617;
+    }
+    .services h3 {
+      font-size: 32px;
+      margin-bottom: 40px;
+      color: #22c55e;
+    }
+    .service-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: #0f172a;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .card h4 {
+      color: #22c55e;
+      margin-bottom: 10px;
+    }
+    .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+}
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+ <div class="logo">
+    <img src="logo.png" alt="ElectraSpot Logo">
+</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Stations</a>
+    <a href="#">Contact</a>
+    <a onclick="location.href='{% url 'a_login' %}'">Login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h2>Powering the Future of EV Charging</h2>
+    <p>
+      Fast, reliable and eco-friendly electric vehicle charging stations.
+      Find nearby stations, book slots and charge with confidence.
+    </p>
+    <button class="btn btn-primary">Find Charging Station</button>
+    <button class="btn btn-secondary">Register Now</button>
+  </div>
+</section>
+
+<section class="services">
+  <h3>Our Services</h3>
+  <div class="service-box">
+    <div class="card">
+      <h4>⚡ Fast Charging</h4>
+      <p>High-speed EV charging to save your time.</p>
+    </div>
+    <div class="card">
+      <h4>📍 Station Locator</h4>
+      <p>Find nearest charging stations easily.</p>
+    </div>
+    <div class="card">
+      <h4>💳 Easy Payment</h4>
+      <p>Secure and simple online payments.</p>
+    </div>
+    <div class="card">
+      <h4>🌱 Eco-Friendly</h4>
+      <p>Clean and sustainable energy solutions.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+    © 2025 ElectraSpot | EV Charging Station Management System
+</footer>
+
+</body>
+</html>

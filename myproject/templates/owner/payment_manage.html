@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Owner - Payments & Earnings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#020617;
+            color:#fff;
+        }
+
+        .container{
+            display:flex;
+            height:100vh;
+        }
+
+        /* Sidebar */
+        .sidebar{
+            width:230px;
+            background:#020617;
+            padding:20px;
+            border-right:1px solid #1e293b;
+        }
+
+        .sidebar h2{
+            color:#22c55e;
+            text-align:center;
+            margin-bottom:30px;
+            font-size: 25px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:#cbd5f5;
+            text-decoration:none;
+            padding:12px;
+            margin-bottom:10px;
+            border-radius:6px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active{
+            background:#22c55e;
+            color:#000;
+        }
+
+        /* Main */
+        .main{
+            flex:1;
+            padding:30px;
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .top-bar h2{
+             color: #22c55e;
+    font-size: 35px;
+    padding-top: 15px;
+        }
+
+        .logout{
+            background:red;
+            color:#fff;
+            border:none;
+            padding:8px 15px;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        /* Summary cards */
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:20px;
+            margin:70px 0;
+        }
+
+        .card{
+            background:#0f172a;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+        .card h3{
+            color:#22c55e;
+            margin-bottom:10px;
+        }
+
+        /* Table */
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        thead{
+            background:#0f172a;
+        }
+
+        th,td{
+            padding:12px;
+            text-align:center;
+        }
+
+        tr{
+            border-bottom:1px solid #1e293b;
+        }
+
+        .paid{
+            color:#22c55e;
+        }
+
+        .pending{
+            color:orange;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+    <h2>ElectraSpot</h2>
+    <a href="{% url 'o_dashboard' %}">Dashboard</a>
+        <a href="{% url 'manage_users' %}">Manage Stations</a>
+        <a href="{% url 'slot_charger' %}">Slot & charger</a>
+        <a href="{% url 'booking_manage' %}">Bookings Details</a>
+        <a href="{% url 'payment_manage' %}">Payments & Earnings</a>
+        <a href="{% url 'feedback_manage' %}">Feedback</a>
+        <a href="{% url 'report' %}">Reports Session</a>
+        
+</div>
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="top-bar">
+            <h2>Payments & Earnings</h2>
+            <button class="logout">Logout</button>
+        </div>
+
+        <!-- Summary -->
+        <div class="cards">
+            <div class="card">
+                <h3>₹ 45,000</h3>
+                <p>Total Earnings</p>
+            </div>
+
+            <div class="card">
+                <h3>₹ 12,000</h3>
+                <p>This Month</p>
+            </div>
+
+            <div class="card">
+                <h3>₹ 3,500</h3>
+                <p>Pending Amount</p>
+            </div>
+        </div>
+
+        <!-- Payment Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Station</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>P201</td>
+                    <td>ElectraSpot Central</td>
+                    <td>10 Sep 2025</td>
+                    <td>₹ 1,500</td>
+                    <td class="paid">Paid</td>
+                </tr>
+
+                <tr>
+                    <td>P202</td>
+                    <td>Green Power Station</td>
+                    <td>12 Sep 2025</td>
+                    <td>₹ 2,000</td>
+                    <td class="pending">Pending</td>
+                </tr>
+
+                <tr>
+                    <td>P203</td>
+                    <td>Tata Power Station</td>
+                    <td>14 Sep 2025</td>
+                    <td>₹ 3,000</td>
+                    <td class="paid">Paid</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

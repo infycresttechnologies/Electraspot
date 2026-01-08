@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Owner - Slot & Charger Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#020617;
+            color:#fff;
+        }
+
+        .container{
+            display:flex;
+            height:100vh;
+        }
+
+        /* Sidebar */
+        .sidebar{
+            width:230px;
+            background:#020617;
+            padding:20px;
+            border-right:1px solid #1e293b;
+        }
+
+        .sidebar h2{
+            color:#22c55e;
+            text-align:center;
+            margin-bottom:30px;
+            font-size: 25px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:#cbd5f5;
+            text-decoration:none;
+            padding:12px;
+            margin-bottom:10px;
+            border-radius:6px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active{
+            background:#22c55e;
+            color:#000;
+        }
+
+        /* Main */
+        .main{
+            flex:1;
+            padding:30px;
+            margin: 70px 0;
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            
+        }
+        .top-bar h2{
+     color:#22c55e;
+    font-size: 30px;
+     padding-top: 15px;
+    
+}
+
+        .logout{
+            background:red;
+            color:#fff;
+            border:none;
+            padding:10px 15px;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .add-btn{
+            margin:20px 0;
+            padding:10px 18px;
+            background:#22c55e;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        
+        }
+
+        /* Table */
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top: 20px;
+    
+        }
+
+        thead{
+            background:#0f172a;
+        }
+
+        th,td{
+            padding:12px;
+            text-align:center;
+        }
+
+        tr{
+            border-bottom:1px solid #1e293b;
+        }
+
+        .available{
+            color:#22c55e;
+        }
+
+        .occupied{
+            color:orange;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+    <h2>ElectraSpot</h2>
+    <a href="{% url 'o_dashboard' %}">Dashboard</a>
+        <a href="{% url 'manage_users' %}">Manage Stations</a>
+        <a href="{% url 'slot_charger' %}">Slot & charger</a>
+        <a href="{% url 'booking_manage' %}">Bookings Details</a>
+        <a href="{% url 'payment_manage' %}">Payments & Earnings</a>
+        <a href="{% url 'feedback_manage' %}">Feedback</a>
+        <a href="{% url 'report' %}">Reports Session</a>
+        
+</div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="top-bar">
+            <h2>Slot & Charger Management</h2>
+            <button class="logout">Logout</button>
+        </div>
+
+        <button class="add-btn">+ Add Slot / Charger</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Slot ID</th>
+                    <th>Station Name</th>
+                    <th>Charger Type</th>
+                    <th>Power</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>SL01</td>
+                    <td>ElectraSpot Central</td>
+                    <td>Fast Charger</td>
+                    <td>50 kW</td>
+                    <td class="available">Available</td>
+                </tr>
+
+                <tr>
+                    <td>SL02</td>
+                    <td>ElectraSpot Central</td>
+                    <td>Normal Charger</td>
+                    <td>22 kW</td>
+                    <td class="occupied">Occupied</td>
+                </tr>
+
+                <tr>
+                    <td>SL03</td>
+                    <td>Green Power Station</td>
+                    <td>Fast Charger</td>
+                    <td>60 kW</td>
+                    <td class="available">Available</td>
+                </tr>
+               
+                
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

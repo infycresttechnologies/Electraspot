@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ElectraSpot Login</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial,sans-serif;
+}
+
+body {
+     background:linear-gradient(135deg, #020617, #064e3b); 
+    color: #ffffff;
+     background: linear-gradient(139deg, #020617, #064e3b);
+     min-height: 100vh;
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    
+}
+
+/* Logo */
+/* .logo {
+    margin-top: 40px;
+    text-align: center;
+    color: #0f6b3f;
+} */
+
+.logo h1 {
+    font-size: 36px;
+    margin-bottom: 6px;
+   /* background: #020617; */
+    font-size: 36px;
+    color: #22c55e; 
+}
+
+.logo p {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+/* 380 */
+
+.card {
+    background: #ffffff;
+    width: 390px;                     
+    padding: 70px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-top: 100px;
+    text-align: center; 
+  
+}
+
+.card h2 {
+    color: #0f6b3f;
+    margin-bottom: 26px;
+    margin-top: -10px;
+    font-size: 35px;
+}
+
+
+/* .user-logo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+} */
+
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    border-radius: 12px;
+    border: 1.5px solid #0f6b3f;
+    font-size: 16px;
+    outline: none;
+}
+
+
+.forgot {
+    text-align: right;
+    font-size: 14px;
+    margin-top: auto;
+    padding: 10px;
+}
+
+.forgot a {
+    text-decoration: none;
+    color: #0f6b3f;
+    /* margin-top: 10px;
+    margin-bottom: 15px; */
+}
+
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 14px;
+ background: linear-gradient(135deg, #0f6b3f, #0a4d2e);
+    color: white; 
+     font-size: 18px;
+    cursor: pointer;
+
+    background: #0d5a07;
+color: #ffffff; 
+
+}
+.price-btn {
+    width: 40%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 14px;
+ background: linear-gradient(135deg, #0f6b3f, #0a4d2e);
+    color: white; 
+     font-size: 18px;
+    cursor: pointer;
+
+    background: #0a3b07ff;
+color: #ffffff; 
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+
+.create {
+    /* margin-top: 18px;   */
+     margin-top: 30px;
+}
+
+.create a {
+    text-decoration: none;
+    color: #0f6b3f;
+    font-weight: bold;
+}
+
+
+footer {
+    margin-top: 15px;
+    padding: 15px;
+    font-size: 14px;
+    color: #ffffff;
+}
+</style>
+</head>
+<body>
+
+    
+    <!-- <div class="logo">
+        <h1>⚡ ElectraSpot</h1>
+        <p>Charge Smarter. Go Greener.</p>
+    </div> -->
+
+   
+    <div class="card">
+        <h2>Login</h2>
+        
+        
+        <input type="email" placeholder="Email" required>   
+        <input type="password" placeholder="Password" required>
+        
+        <div class="forgot">
+            <a href="#">Forgot Password?</a>
+        </div>
+
+        <button class="login-btn">Login</button>
+
+        <div class="create">
+            <a href="{% url 'u_sign_up' %}">Create Account</a>
+        </div>
+        <button class="price-btn" onclick="location.href='{% url 'view_price' %}'">View Price</button>
+    </div>
+    <script>
+        validateForm(){
+            
+        }
+    </script>
+
+    
+    <footer>
+     &copy;  Powered by ElectraSpot
+    </footer>
+
+</body>
+</html>

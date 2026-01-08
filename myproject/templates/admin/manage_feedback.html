@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard - Manage Feedback</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    display:flex;
+}
+
+.sidebar{
+    width:230px;
+    background:#020617;
+    height:100vh;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#38bdf8;
+}
+
+.sidebar a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:12px;
+    margin:8px 0;
+    border-radius:6px;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:#1e293b;
+    color:#38bdf8;
+}
+
+.main{
+    flex:1;
+    padding:25px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:24px;
+}
+
+.logout{
+    background:#ef4444;
+    border:none;
+    padding:10px 16px;
+    color:#fff;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.card{
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+}
+
+.filter{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+select{
+    padding:8px;
+    border-radius:5px;
+    border:none;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#1e293b;
+}
+
+tr:nth-child(even){
+    background:#020617;
+}
+
+.star{
+    color:#facc15;
+}
+
+.read{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.unread{
+    color:#ef4444;
+    font-weight:bold;
+}
+
+.btn{
+    padding:6px 10px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    color:#fff;
+}
+
+.reply{
+    background:#38bdf8;
+    color:#000;
+}
+
+.delete{
+    background:#ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>ADMIN</h2>
+    <a href="#" button onclick="location. href='{% url 'manage_users' %}'">manage user</a>
+    <a href="#" button onclick="location. href='{% url 'manage_stations' %}'">manage Stations</a>
+    <a href="#" button onclick="location. href='{% url 'payment_billing' %}'">payment</a>
+    <a href="#" button onclick="location. href='{% url 'manage_odetails' %}'">Owner Details</a>
+    <a href="#" button onclick="location. href='{% url 'manage_feedback' %}'">Feedback</a>
+    <a href="#" button onclick="location. href='{% url 'generate_report' %}'">Reports</a>
+</div>
+
+
+<div class="main">
+
+    <div class="header">
+        <h1>Manage Feedback</h1>
+        <button class="logout">Logout</button>
+    </div>
+
+    <div class="card">
+
+        <div class="filter">
+            <h3>User Feedback</h3>
+            <select>
+                <option>All</option>
+                <option>Read</option>
+                <option>Unread</option>
+            </select>
+        </div>
+
+        <table>
+            <tr>
+                <th>Feedback ID</th>
+                <th>User Name</th>
+                <th>Station</th>
+                <th>Rating</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            <tr>
+                <td>F101</td>
+                <td>Rahul Sharma</td>
+                <td>EV Charge Hub</td>
+                <td>
+                    <span class="star">★ ★ ★ ★ ★</span>
+                </td>
+                <td>Very fast charging service.</td>
+                <td class="read">Read</td>
+                <td>
+                    <button class="btn reply">Reply</button>
+                    <button class="btn delete">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>F102</td>
+                <td>Anjali Patel</td>
+                <td>Green Volt Station</td>
+                <td>
+                    <span class="star">★ ★ ★ ☆ ☆</span>
+                </td>
+                <td>Charging slots were limited.</td>
+                <td class="unread">Unread</td>
+                <td>
+                    <button class="btn reply">Reply</button>
+                    <button class="btn delete">Delete</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

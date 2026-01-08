@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ElectraSpot – Charging Stations</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:linear-gradient(135deg, #020617, #064e3b);
+  padding:40px;
+}
+
+h2{
+  text-align:center;
+  color:#16a34a;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  max-width:400px;
+  display:block;
+  margin:0 auto 30px;
+  padding:12px;
+  font-size:16px;
+  border:1px solid #ccc;
+  border-radius:8px;
+}
+
+.station{
+  background:#fff;
+  padding:16px;
+  border-radius:10px;
+  margin-bottom:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.station:hover{
+  background:#f0fdf4;
+  transform:scale(1.02);
+}
+
+.station h4{
+  color:#0f172a;
+}
+.station p{
+  color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Search EV Charging Stations</h2>
+
+<input 
+  type="text" 
+  placeholder="Enter city name (eg. Gandhinagar)" 
+  id="searchBox"
+  onkeyup="searchStation()"
+>
+
+<div id="stationList">
+
+  <div class="station" data-city="gandhinagar"
+       onclick="openRegister('Gandhinagar','Infocity')">
+    <h4>ElectraSpot – Infocity</h4>
+    <p>📍 Gandhinagar | Fast Charging</p>
+  </div>
+
+  <div class="station" data-city="gandhinagar"
+       onclick="openRegister('Gandhinagar','Sector 21')">
+    <h4>ElectraSpot – Sector 21</h4>
+    <p>📍 Gandhinagar | Normal Charging</p>
+  </div>
+
+  <div class="station" data-city="ahmedabad"
+       onclick="openRegister('Ahmedabad','SG Highway')">
+    <h4>ElectraSpot – SG Highway</h4>
+    <p>📍 Ahmedabad | Fast Charging</p>
+  </div>
+
+  <div class="station" data-city="surat"
+       onclick="openRegister('Surat','Adajan')">
+    <h4>ElectraSpot – Adajan</h4>
+    <p>📍 Surat | Fast Charging</p>
+  </div>
+
+</div>
+<script src="{% static 'search_station.js' %}"> </script>
+ <script>
+function searchStation(){
+  let input = document.getElementById("searchBox").value.toLowerCase();
+  let stations = document.getElementsByClassName("station");
+
+  for(let i=0;i<stations.length;i++){
+    let city = stations[i].getAttribute("data-city");
+
+    if(city.includes(input)){
+      stations[i].style.display = "block";
+    } else {
+      stations[i].style.display = "none";
+    }
+  }
+} 
+
+ // 👉 Registration page redirect 
+  //function openRegister(city, station){
+  //window.location.href =
+  //  "u_sign_up.html?city=" + city + "&station=" + station; 
+   // window.location.href = "{% url 'e_wallet' %}"; 
+
+ function openRegister(city, station) {
+    window.location.href = '/user/u_sign_up?city=' + city + "&station=" + station;
+}
+</script> 
+
+</body>
+</html>

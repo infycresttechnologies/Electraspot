@@ -1,0 +1,297 @@
+{% load  static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectraSpot | Sign Up</title>
+
+<style>
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* BODY */
+body{
+    min-height:100vh;
+    background: radial-gradient(circle at center, #0b2a3d, #020b13);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* MAIN CARD */
+.wrapper{
+    width:90%;
+    max-width:950px;
+    display:flex;
+    background:#071b26;
+    border-radius:15px;
+    box-shadow:0 0 40px rgba(57,255,20,0.25);
+    overflow:hidden;
+}
+
+/* LEFT – LOGO VIEW */
+.brand{
+    width:40%;
+    background: radial-gradient(circle, #0f3a2b, #020b13);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    text-align:center;
+}
+
+.brand img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    animation: pulse 2.5s infinite;
+}
+
+.brand h1{
+    margin-top:20px;
+    color:#39ff14;
+    letter-spacing:2px;
+    text-shadow:0 0 15px #39ff14;
+}
+
+.brand p{
+    margin-top:10px;
+    color:#b5ffb0;
+    font-size:14px;
+}
+
+/* RIGHT – FORM */
+.container{
+    width:60%;
+    padding:40px;
+}
+
+.container h2{
+    text-align:center;
+    color:#39ff14;
+    margin-bottom:25px;
+    text-shadow:0 0 10px #39ff14;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    color:#c9ffd1;
+    font-size:14px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border-radius:6px;
+    border:1px solid #2e6f44;
+    background:#020b13;
+    color:#fff;
+    outline:none;
+}
+
+input:focus{
+    border-color:#39ff14;
+    box-shadow:0 0 8px #39ff14;
+}
+
+/* BUTTONS */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.signup-btn{
+    background:#39ff14;
+    color:#020b13;
+    font-weight:bold;
+}
+
+.signup-btn:hover{
+    box-shadow:0 0 20px #39ff14;
+}
+
+.login-btn{
+    background:transparent;
+    border:1px solid #39ff14;
+    color:#39ff14;
+}
+
+.login-btn:hover{
+    background:#39ff14;
+    color:#020b13;
+}
+
+/* ERRORS */
+.error{
+    color:#ff4d4d;
+    font-size:12px;
+}
+
+/* GLOW ANIMATION */
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+        box-shadow:0 0 15px #39ff14;
+    }
+    50%{
+        transform:scale(1.05);
+        box-shadow:0 0 40px #39ff14;
+    }
+    100%{
+        transform:scale(1);
+        box-shadow:0 0 15px #39ff14;
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .wrapper{
+        flex-direction:column;
+    }
+    .brand,.container{
+        width:100%;
+    }
+}
+.error {
+    color: red;
+    font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LOGO VIEW -->
+    <div class="brand">
+        <img src="{% static 'logo.jpeg' %}" alt="ElectraSpot Logo">
+        <h1>ElectraSpot</h1>
+        <p>Powering the Future ⚡</p>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="container">
+        <h2>Sign Up</h2>
+
+        <form onclick="validateForm()"> 
+
+          <label>Sign Up ID</label>
+            <input type="number" id="su_id">
+            <span class="error" id="su_idError"></span> 
+
+            <label>First Name</label>
+            <input type="text" id="first_name" required>
+            <span class="error" id="first_nameError"></span>
+
+            <label>Last Name</label>
+            <input type="text" id="last_name">
+            <span class="error" id="last_nameError"></span>
+
+            <label>Email</label>
+            <input type="email" id="email">
+            <span class="error" id="emailError"></span>
+
+            <label>Password</label>
+            <input type="password" id="password">
+            <span class="error" id="passwordError"></span>
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirm_password">
+            <span class="error" id="confirm_passwordError"></span>
+
+            <button class="signup-btn" type="button" >Sign Up</button>
+            <button class="login-btn" type="button" onclick="location.href='{% url 'user_login' %}'">Login</button>
+
+        </form>
+    </div>
+
+</div>
+<script>
+function validateForm() {
+
+    let suId = document.getElementById("su_id").value.trim();
+    let firstName = document.getElementById("first_name").value.trim();
+    let lastName = document.getElementById("last_name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let confirmPassword = document.getElementById("confirm_password").value.trim();
+
+    // clear previous errors
+    document.querySelectorAll(".error").forEach(e => e.innerText = "");
+
+    let isValid = true;
+
+    if (suId === "") {
+        document.getElementById("su_idError").innerText = "Please enter your ID";
+        isValid = false;
+    }
+
+    if (firstName === "") {
+        document.getElementById("first_nameError").innerText = "Please enter first name";
+        isValid = false;
+    }
+
+    if (lastName === "") {
+        document.getElementById("last_nameError").innerText = "Please enter last name";
+        isValid = false;
+    }
+
+    if (email === "") {
+        document.getElementById("emailError").innerText = "Please enter email";
+        isValid = false;
+    } else if (!validateEmail(email)) {
+        document.getElementById("emailError").innerText = "Invalid email format";
+        isValid = false;
+    }
+
+    if (password === "") {
+        document.getElementById("passwordError").innerText = "Please enter password";
+        isValid = false;
+    } else if (password.length < 5 || password.length > 10) {
+        document.getElementById("passwordError").innerText =
+            "Password must be 5–10 characters";
+        isValid = false;
+    }
+
+    if (confirmPassword === "") {
+        document.getElementById("confirm_passwordError").innerText =
+            "Please confirm password";
+        isValid = false;
+    } else if (confirmPassword !== password) {
+        document.getElementById("confirm_passwordError").innerText =
+            "Passwords do not match";
+        isValid = false;
+    }
+
+    if (isValid) {
+        alert("Form submitted successfully!");
+    }
+
+    return isValid;   // ⭐ MOST IMPORTANT LINE
+}
+
+function validateEmail(email) {
+    return /\S+@\S+\.\S+/.test(email);
+}
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>E-Wallet | ElectraSpot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #020617, #064e3b);
+      padding: 25px;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      max-width: 600px;
+      margin: auto;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      background: #198754;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+if(!localStorage.getItem("depositDone")){
+  alert("Please deposit amount first");
+  window.location.href="d_amount.html";
+}
+</script> 
+
+<div class="box">
+  <h2>Your E-Wallet</h2>
+
+  <p><b>Available Balance:</b> ₹<span id="balance"></span></p>
+
+  <button onclick="location. href='{% url 'confirm' %}'">
+    confirm
+  </button>
+</div>
+
+<script>
+document.getElementById("balance").innerText =
+  localStorage.getItem("walletBalance");
+</script> 
+
+</body>
+</html>

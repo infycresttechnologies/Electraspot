@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nearest Stations | ElectraSpot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #020617, #064e3b);
+      padding: 25px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 7px 14px;
+      background: #198754;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Nearby EV Charging Stations</h2>
+<p>Select a charging station to view price details</p>
+
+<div class="row">
+  <div class="card">
+    <h3>ElectraSpot Gandhinagar</h3>
+    <p>📍 Sector 21, Gandhinagar</p>
+    <p>⚡ Normal, Fast</p>
+    <button onclick="selectStation('ElectraSpot Gandhinagar')">Sign up</button>
+  </div>
+
+  <div class="card">
+    <h3>EV Charge Ahmedabad</h3>
+    <p>📍 SG Highway, Ahmedabad</p>
+    <p>⚡ Fast, Super Fast</p>
+    <button onclick="selectStation('EV Charge Ahmedabad')">Sign up</button>
+  </div>
+
+  <div class="card">
+    <h3>GreenVolt Charging Hub</h3>
+    <p>📍 Maninagar, Ahmedabad</p>
+    <p>⚡ Normal</p>
+    <button onclick="selectStation('GreenVolt Charging Hub')">Sign up</button>
+  </div>
+</div>
+
+<script>
+function selectStation(name){
+  localStorage.setItem("stationSelected","true");
+  localStorage.setItem("stationName",name);
+  window.location.href="{% url 'u_sign_up' %}";
+ // "{% url 'e_wallet' %}";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Owner - Feedback</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#020617;color:#fff}
+.container{display:flex;height:100vh}
+
+/* Sidebar */
+.sidebar{
+    width:230px;
+    background:#020617;
+    padding:20px;
+    border-right:1px solid #1e293b;
+
+}
+.sidebar h2{
+    color:#22c55e;
+    text-align:center;
+    margin-bottom:29px;
+    font-size: 25px;
+}
+.sidebar a{
+    display:block;color:#cbd5f5;text-decoration:none;
+    padding:12px;margin-bottom:10px;border-radius:6px
+}
+.sidebar a:hover,.sidebar a.active{
+    background:#22c55e;color:#000
+}
+
+/* Main */
+.main{flex:1;padding:30px}
+.top-bar{display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.top-bar h2{
+    color: #22c55e;
+    font-size: 35px;
+    padding-top: 15px;
+}
+.logout{
+    background:red;color:#fff;border:none;padding:10px 15px;
+    border-radius:6px;cursor:pointer
+}
+
+/* Table */
+table{width:100%;border-collapse:collapse;margin-top:78px}
+thead{background:#0f172a}
+th,td{padding:12px;text-align:center}
+tr{border-bottom:1px solid #1e293b}
+.rating{color:#22c55e}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>ElectraSpot</h2>
+    <a href="{% url 'o_dashboard' %}">Dashboard</a>
+        <a href="{% url 'manage_users' %}">Manage Stations</a>
+        <a href="{% url 'slot_charger' %}">Slot & charger</a>
+        <a href="{% url 'booking_manage' %}">Bookings Details</a>
+        <a href="{% url 'payment_manage' %}">Payments & Earnings</a>
+        <a href="{% url 'feedback_manage' %}">Feedback</a>
+        <a href="{% url 'report' %}">Reports Session</a>
+        
+</div>
+
+<!-- Main -->
+<div class="main">
+    <div class="top-bar">
+        <h2>User Feedback</h2>
+        <button class="logout">Logout</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Feedback ID</th>
+                <th>User Name</th>
+                <th>Station</th>
+                <th>Comment</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>F401</td>
+                <td>Rahul Sharma</td>
+                <td>ElectraSpot Central</td>
+                <td>Very fast charging service</td>
+                <td class="rating">★★★★★</td>
+            </tr>
+
+            <tr>
+                <td>F402</td>
+                <td>Anita Verma</td>
+                <td>Green Power Station</td>
+                <td>Good but waiting time was high</td>
+                <td class="rating">★★★★☆</td>
+            </tr>
+
+            <tr>
+                <td>F403</td>
+                <td>Amit Patel</td>
+                <td>Tata Power Station</td>
+                <td>Clean station and helpful staff</td>
+                <td class="rating">★★★★★</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</div>
+</body>
+</html>

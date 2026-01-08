@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Owner Profile | ElectraSpot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background: #0f172a;
+            color: #fff;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #020617;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            color: #22c55e;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5f5;
+            text-decoration: none;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .sidebar a:hover {
+            background: #22c55e;
+            color: #000;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .profile-card {
+            max-width: 500px;
+            background: #020617;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(34,197,94,0.3);
+        }
+
+        .profile-card h1 {
+            color: #22c55e;
+            margin-bottom: 20px;
+        }
+
+        .profile-row {
+            margin-bottom: 15px;
+        }
+
+        .profile-row label {
+            display: block;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .profile-row span {
+            font-size: 16px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #22c55e;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>ElectraSpot</h2>
+        <a href="o_dashboard.html">Dashboard</a>
+        <a href="Manage_Station.html">Manage Stations</a>
+        <a href="Slot_charger.html">Slot & charger</a>
+        <a href="Booking_manager.html">Bookings Details</a>
+        <a href="payment_manage.html" >Payments & Earnings</a>
+        <a href="feedback_manage.html">Feedback</a>
+         <a href="report.html">Reports Session</a>
+
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="profile-card">
+            <h1>Owner Profile</h1>
+
+            <div class="profile-row">
+                <label>Owner Name</label>
+                <span>Ramesh Kumar</span>
+            </div>
+
+            <div class="profile-row">
+                <label>Email</label>
+                <span>ramesh@electraspot.com</span>
+            </div>
+
+            <div class="profile-row">
+                <label>Phone</label>
+                <span>+91 98765 43210</span>
+            </div>
+
+            <div class="profile-row">
+                <label>Total Stations</label>
+                <span>5</span>
+            </div>
+
+            <button class="btn">Edit Profile</button>
+        </div>
+    </div>
+
+</body>
+</html>

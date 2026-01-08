@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* BODY */
+body{
+    display:flex;
+    background:#f4f6f9;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#1e1e2f;
+    color:white;
+    padding:20px;
+    position:fixed;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#4dd0e1;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    padding:12px;
+    margin:8px 0;
+    text-decoration:none;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#4dd0e1;
+    color:black;
+}
+
+/* MAIN CONTENT */
+.main{
+    margin-left:260px;
+    padding:20px;
+    width:100%;
+}
+
+/* HEADER */
+.header{
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+.header h1{
+    color:#333;
+}
+
+/* CARD GRID */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#1e1e2f;
+}
+
+.card p{
+    color:#555;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 15px;
+    background:#4dd0e1;
+    color:black;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:14px;
+}
+
+.btn:hover{
+    background:#26c6da;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    margin-top:30px;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>ADMIN PANEL</h2>
+    <a href="{% url 'a_dash' %}">Dashboard</a>
+    <a href="{% url 'manage_users' %}">Manage Users</a>
+    <a href="{% url 'manage_stations' %}">Manage Stations</a>
+    <a href="{% url 'payment_billing' %}">Payment & Billing</a>
+    <a href="{% url 'manage_odetails' %}">Owner Details</a>
+    <a href="{% url 'manage_feedback' %}">Feedback</a>
+    <a href="{% url 'generate_report' %}">Reports</a>
+    <a href="#">Logout</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome Admin</p>
+        
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Manage Users</h3>
+            <p>Add, update, delete and view registered users.</p>
+            <a class="btn" href="#" button onclick="location. href='{% url 'manage_users' %}'">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Manage Stations</h3>
+            <p>Approve, update and manage charging stations.</p>
+            <a class="btn" href="#" button onclick="location. href='{% url 'manage_stations' %}'">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Payment & Billing</h3>
+            <p>View all payments, invoices and transactions.</p>
+            <a class="btn" href="#" button onclick="location. href='{% url 'payment_billing' %}'">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Manage Owner Details</h3>
+            <p>Manage station owner information and verification.</p>
+            <a class="btn" href="#" onclick="location. href='{% url 'manage_odetails' %}'">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Manage Feedback</h3>
+            <p>View and respond to user feedback.</p>
+            <a class="btn" href="#" onclick="location. href='{% url 'manage_feedback' %}'">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Generate Reports</h3>
+            <p>Generate system reports and analytics.</p>
+            <a class="btn" href="#" onclick="location. href='{% url 'generate_report' %}'">Generate</a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>© 2025 Admin Dashboard | All Rights Reserved</p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback | ElectraSpot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #020617, #064e3b);
+      padding: 30px;
+    }
+
+    .box {
+      background: white;
+      max-width: 600px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #198754;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 18px;
+      background: #198754;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .success {
+      text-align: center;
+      color: green;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- <script>
+/* Security check */
+if(!localStorage.getItem("bookingConfirmed")){
+  alert("Please complete booking first");
+  window.location.href = "user_dashboard.html";
+}
+</script> -->
+
+<div class="box">
+  <h2>Give Your Feedback</h2>
+
+  <label>Rate Charging Experience</label>
+  <select id="rating">
+    <option value="">-- Select Rating --</option>
+    <option>⭐⭐⭐⭐⭐ Excellent</option>
+    <option>⭐⭐⭐⭐ Very Good</option>
+    <option>⭐⭐⭐ Good</option>
+    <option>⭐⭐ Average</option>
+    <option>⭐ Poor</option>
+  </select>
+
+  <label>Comments</label>
+  <textarea id="comment" rows="4"
+    placeholder="Write your feedback here..."></textarea>
+
+  <button onclick="submitFeedback()">Submit Feedback</button>
+  <button onclick="location.href='{% url 'u_dash' %}'">Dash board</button>
+
+  <p class="success" id="msg">
+    Thank you! Your feedback has been submitted successfully 😊
+  </p>
+</div>
+
+ <script>
+function submitFeedback(){
+  let rating = document.getElementById("rating").value;
+  let comment = document.getElementById("comment").value;
+
+  if(rating === ""){
+    alert("Please select rating");
+    return;
+  }
+
+  // (Demo storage)
+  localStorage.setItem("userRating", rating);
+  localStorage.setItem("userComment", comment);
+
+  document.getElementById("msg").style.display = "block";
+
+  setTimeout(() => {
+    localStorage.removeItem("bookingConfirmed");
+    window.location.href = "{% url 'u_dash' %}";
+  }, 2000);
+  //"{% url 'e_wallet' %}";
+}
+</script> 
+
+</body>
+</html>

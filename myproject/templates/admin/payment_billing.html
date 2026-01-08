@@ -1,0 +1,248 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard - Payment & Billing</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    display:flex;
+}
+
+/* Sidebar */
+.sidebar{
+    width:230px;
+    background:#020617;
+    height:100vh;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#38bdf8;
+}
+
+.sidebar a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:12px;
+    margin:8px 0;
+    border-radius:6px;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:#1e293b;
+    color:#38bdf8;
+}
+
+/* Main Content */
+.main{
+    flex:1;
+    padding:25px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:24px;
+}
+
+.logout{
+    background:#ef4444;
+    border:none;
+    padding:10px 16px;
+    color:#fff;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Card */
+.card{
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* Filter */
+.filter{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+select{
+    padding:8px;
+    border-radius:5px;
+    border:none;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#1e293b;
+}
+
+tr:nth-child(even){
+    background:#020617;
+}
+
+/* Status */
+.paid{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.pending{
+    color:#facc15;
+    font-weight:bold;
+}
+
+.failed{
+    color:#ef4444;
+    font-weight:bold;
+}
+
+/* Buttons */
+.btn{
+    padding:6px 10px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    color:#fff;
+}
+
+.view{
+    background:#38bdf8;
+    color:#000;
+}
+
+.invoice{
+    background:#22c55e;
+}
+
+.delete{
+    background:#ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>ADMIN</h2>
+    <a href="#" button onclick="location. href='{% url 'manage_users' %}'">manage user</a>
+    <a href="#" button onclick="location. href='{% url 'manage_stations' %}'">manage Stations</a>
+    <a href="#" button onclick="location. href='{% url 'payment_billing' %}'">payment</a>
+    <a href="#" button onclick="location. href='{% url 'manage_odetails' %}'">Owner Details</a>
+    <a href="#" button onclick="location. href='{% url 'manage_feedback' %}'">Feedback</a>
+    <a href="#" button onclick="location. href='{% url 'generate_report' %}'">Reports</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="header">
+        <h1>Payment & Billing</h1>
+        <button class="logout">Logout</button>
+    </div>
+
+    <div class="card">
+
+        <div class="filter">
+            <h3>All Transactions</h3>
+            <select>
+                <option>All Status</option>
+                <option>Paid</option>
+                <option>Pending</option>
+                <option>Failed</option>
+            </select>
+        </div>
+
+        <table>
+            <tr>
+                <th>Transaction ID</th>
+                <th>User</th>
+                <th>Station</th>
+                <th>Amount (₹)</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            <tr>
+                <td>T1001</td>
+                <td>Rahul Sharma</td>
+                <td>EV Charge Hub</td>
+                <td>450</td>
+                <td>22-12-2025</td>
+                <td class="paid">Paid</td>
+                <td>
+                    <button class="btn view">View</button>
+                    <button class="btn invoice">Invoice</button>
+                    <button class="btn delete">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>T1002</td>
+                <td>Anjali Patel</td>
+                <td>Green Volt Station</td>
+                <td>300</td>
+                <td>21-12-2025</td>
+                <td class="pending">Pending</td>
+                <td>
+                    <button class="btn view">View</button>
+                    <button class="btn invoice">Invoice</button>
+                    <button class="btn delete">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>T1003</td>
+                <td>Amit Verma</td>
+                <td>Charge Point Plus</td>
+                <td>520</td>
+                <td>20-12-2025</td>
+                <td class="failed">Failed</td>
+                <td>
+                    <button class="btn view">View</button>
+                    <button class="btn invoice">Invoice</button>
+                    <button class="btn delete">Delete</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

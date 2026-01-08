@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard - Generate Reports</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    display:flex;
+}
+
+.sidebar{
+    width:230px;
+    background:#020617;
+    height:100vh;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#38bdf8;
+}
+
+.sidebar a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:12px;
+    margin:8px 0;
+    border-radius:6px;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:#1e293b;
+    color:#38bdf8;
+}
+
+.main{
+    flex:1;
+    padding:25px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:24px;
+}
+
+.logout{
+    background:#ef4444;
+    border:none;
+    padding:10px 16px;
+    color:#fff;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.filters{
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.filters input,
+.filters select{
+    padding:8px;
+    border-radius:5px;
+    border:none;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.card h2{
+    margin-bottom:10px;
+    color:#38bdf8;
+}
+
+.table-card{
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#1e293b;
+}
+
+tr:nth-child(even){
+    background:#020617;
+}
+
+.btn{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-right:10px;
+}
+
+.generate{
+    background:#38bdf8;
+    color:#000;
+}
+
+.download{
+    background:#22c55e;
+    color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>ADMIN</h2>
+    <a href="#" button onclick="location. href='{% url 'manage_users' %}'">manage user</a>
+    <a href="#" button onclick="location. href='{% url 'manage_stations' %}'">manage Stations</a>
+    <a href="#" button onclick="location. href='{% url 'payment_billing' %}'">payment</a>
+    <a href="#" button onclick="location. href='{% url 'manage_odetails' %}'">Owner Details</a>
+    <a href="#" button onclick="location. href='{% url 'manage_feedback' %}'">Feedback</a>
+    <a href="#" button onclick="location. href='{% url 'generate_report' %}'">Reports</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>Generate Reports</h1>
+        <button class="logout">Logout</button>
+    </div>
+
+    <div class="filters">
+        <input type="date">
+        <input type="date">
+        <select>
+            <option>Select Report Type</option>
+            <option>User Report</option>
+            <option>Station Report</option>
+            <option>Payment Report</option>
+            <option>Feedback Report</option>
+        </select>
+        <button class="btn generate">Generate</button>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h2>Total Users</h2>
+            <p>120</p>
+        </div>
+        <div class="card">
+            <h2>Total Stations</h2>
+            <p>35</p>
+        </div>
+        <div class="card">
+            <h2>Total Revenue</h2>
+            <p>₹ 2,45,000</p>
+        </div>
+        <div class="card">
+            <h2>Feedback Received</h2>
+            <p>310</p>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <h3>Generated Report</h3><br>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Details</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>R101</td>
+                <td>Payment Summary</td>
+                <td>Total revenue report</td>
+                <td>22-12-2025</td>
+                <td>Generated</td>
+            </tr>
+
+            <tr>
+                <td>R102</td>
+                <td>User Activity</td>
+                <td>Active user statistics</td>
+                <td>21-12-2025</td>
+                <td>Generated</td>
+            </tr>
+        </table>
+
+        <br>
+        <button class="btn download">Download PDF</button>
+        <button class="btn download">Download Excel</button>
+    </div>
+
+</div>
+
+</body>
+</html>

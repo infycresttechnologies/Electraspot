@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard - Manage Users</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    display:flex;
+}
+
+/* Sidebar */
+.sidebar{
+    width:230px;
+    background:#020617;
+    height:100vh;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#38bdf8;
+}
+
+.sidebar a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:12px;
+    margin:8px 0;
+    border-radius:6px;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:#1e293b;
+    color:#38bdf8;
+}
+
+/* Main content */
+.main{
+    flex:1;
+    padding:25px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:24px;
+}
+
+.logout{
+    background:#ef4444;
+    border:none;
+    padding:10px 16px;
+    color:#fff;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Card */
+.card{
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#1e293b;
+}
+
+tr:nth-child(even){
+    background:#020617;
+}
+
+tr:nth-child(odd){
+    background:#020617;
+}
+
+/* Buttons */
+.btn{
+    padding:6px 10px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    color:#fff;
+}
+
+.edit{
+    background:#22c55e;
+}
+
+.delete{
+    background:#ef4444;
+}
+
+.add-user{
+    background:#38bdf8;
+    color:#000;
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>ADMIN</h2>
+    <a href="#" button onclick="location. href='{% url 'manage_users' %}'">manage user</a>
+    <a href="#" button onclick="location. href='{% url 'manage_stations' %}'">manage Stations</a>
+    <a href="#" button onclick="location. href='{% url 'payment_billing' %}'">payment</a>
+    <a href="#" button onclick="location. href='{% url 'manage_odetails' %}'">Owner Details</a>
+    <a href="#" button onclick="location. href='{% url 'manage_feedback' %}'">Feedback</a>
+    <a href="#" button onclick="location. href='{% url 'generate_report' %}'">Reports</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+    <div class="header">
+        <h1>Manage Users</h1>
+        <button class="logout">Logout</button>
+    </div>
+
+    <div class="card">
+        <button class="add-user">+ Add New User</button>
+
+        <table>
+            <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            <tr>
+                <td>U101</td>
+                <td>Rahul Sharma</td>
+                <td>rahul@gmail.com</td>
+                <td>Active</td>
+                <td>
+                    <button class="btn edit">Edit</button>
+                    <button class="btn delete">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>U102</td>
+                <td>Anjali Patel</td>
+                <td>anjali@gmail.com</td>
+                <td>Inactive</td>
+                <td>
+                    <button class="btn edit">Edit</button>
+                    <button class="btn delete">Delete</button>
+                </td>
+            </tr>
+
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

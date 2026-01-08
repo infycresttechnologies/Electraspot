@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard - Manage Owner Details</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    display:flex;
+}
+
+.sidebar{
+    width:230px;
+    background:#020617;
+    height:100vh;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#38bdf8;
+}
+
+.sidebar a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:12px;
+    margin:8px 0;
+    border-radius:6px;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:#1e293b;
+    color:#38bdf8;
+}
+
+.main{
+    flex:1;
+    padding:25px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:24px;
+}
+
+.logout{
+    background:#ef4444;
+    border:none;
+    padding:10px 16px;
+    color:#fff;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.card{
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+}
+
+.add-btn{
+    background:#38bdf8;
+    color:#000;
+    padding:10px 16px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#1e293b;
+}
+
+tr:nth-child(even){
+    background:#020617;
+}
+
+.active{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.inactive{
+    color:#facc15;
+    font-weight:bold;
+}
+
+.btn{
+    padding:6px 10px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    color:#fff;
+}
+
+.edit{
+    background:#22c55e;
+}
+
+.delete{
+    background:#ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>ADMIN</h2>
+    <a href="#" button onclick="location. href='{% url 'manage_users' %}'">manage user</a>
+    <a href="#" button onclick="location. href='{% url 'manage_stations' %}'">manage Stations</a>
+    <a href="#" button onclick="location. href='{% url 'payment_billing' %}'">payment</a>
+    <a href="#" button onclick="location. href='{% url 'manage_odetails' %}'">Owner Details</a>
+    <a href="#" button onclick="location. href='{% url 'manage_feedback' %}'">Feedback</a>
+    <a href="#" button onclick="location. href='{% url 'generate_report' %}'">Reports</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>Manage Owner Details</h1>
+        <button class="logout">Logout</button>
+    </div>
+
+    <div class="card">
+        <button class="add-btn">+ Add New Owner</button>
+
+        <table>
+            <tr>
+                <th>Owner ID</th>
+                <th>Owner Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Station Name</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            <tr>
+                <td>O101</td>
+                <td>Rajesh Mehta</td>
+                <td>rajesh@gmail.com</td>
+                <td>9876543210</td>
+                <td>EV Charge Hub</td>
+                <td class="active">Active</td>
+                <td>
+                    <button class="btn edit">Edit</button>
+                    <button class="btn delete">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>O102</td>
+                <td>Ankit Patel</td>
+                <td>ankit@gmail.com</td>
+                <td>9123456789</td>
+                <td>Green Volt Station</td>
+                <td class="inactive">Inactive</td>
+                <td>
+                    <button class="btn edit">Edit</button>
+                    <button class="btn delete">Delete</button>
+                </td>
+            </tr>
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

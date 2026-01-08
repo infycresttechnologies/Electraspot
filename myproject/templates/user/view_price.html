@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Price | ElectraSpot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #020617, #064e3b);
+      padding: 25px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 800px;
+      margin: auto;
+      height: 120%;
+    }
+    .tab{
+      height: 200%;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #e9ecef;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      background: #198754;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+{% comment %} <script>
+if(!localStorage.getItem("stationSelected")){
+  alert("Please select station first");
+  window.location.href="stations.html";
+}
+</script> {% endcomment %}
+
+<div class="box">
+  <h2>Charging Price Details</h2>
+  <p><b>Station:</b> <span id="stationName"></span></p>
+
+  <table>
+    <tr>
+      <th>Charger Type</th>
+      <th>Power</th>
+      <th>Price (₹/Unit)</th>
+    </tr>
+    <tr>
+      <td>Normal</td>
+      <td>3.3 kW</td>
+      <td>₹12</td>
+    </tr>
+    <tr>
+      <td>Fast</td>
+      <td>7.2 kW</td>
+      <td>₹18</td>
+    </tr>
+    <tr>
+      <td>Super Fast</td>
+      <td>50 kW</td>
+      <td>₹25</td>
+    </tr>
+  </table>
+
+  <button onclick="location. href='{% url 'select_slot' %}'">
+    selectslot
+  </button>
+</div>
+
+{% comment %} <script>
+document.getElementById("stationName").innerText =
+  localStorage.getItem("stationName");
+</script> {% endcomment %}
+
+</body>
+</html>

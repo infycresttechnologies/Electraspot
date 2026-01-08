@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Owner - Booking Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#020617;color:#fff}
+.container{display:flex;height:100vh}
+
+/* Sidebar */
+.sidebar{
+    width:230px;background:#020617;padding:20px;border-right:1px solid #1e293b
+}
+.sidebar h2{
+    color:#22c55e;
+    text-align:center;
+    margin-bottom:30px;
+    font-size: 25px;
+}
+.sidebar a{
+    display:block;color:#cbd5f5;text-decoration:none;
+    padding:12px;margin-bottom:10px;border-radius:6px
+}
+.sidebar a:hover,.sidebar a.active{
+    background:#22c55e;color:#000
+}
+
+/* Main */
+.main{flex:1;padding:30px}
+.top-bar{display:flex;justify-content:space-between;align-items:center}
+.top-bar h2{
+    color: #22c55e;
+    font-size: 35px;
+    padding-top: 15px;
+}
+.logout{
+    background:red;color:#fff;border:none;padding:10px 15px;
+    border-radius:6px;cursor:pointer
+}
+
+/* Filters */
+.filters{
+    display:flex;
+    gap:15px;
+    margin:40px 0
+}
+.filters select,.filters input{
+    padding:8px;border-radius:6px;border:none
+}
+
+/* Table */
+table{width:100%;border-collapse:collapse}
+thead{background:#0f172a}
+th,td{padding:12px;text-align:center}
+tr{border-bottom:1px solid #1e293b}
+.confirmed{color:#22c55e}
+.pending{color:orange}
+.cancelled{color:red}
+
+.view{
+    background:#22c55e;border:none;padding:6px 10px;
+    border-radius:5px;cursor:pointer
+}
+.cancel{
+    background:red;border:none;padding:6px 10px;
+    border-radius:5px;cursor:pointer;margin-left:5px
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>ElectraSpot</h2>
+    <a href="{% url 'o_dashboard' %}">Dashboard</a>
+        <a href="{% url 'manage_station' %}">Manage Stations</a>
+        <a href="{% url 'slot_charger' %}">Slot & charger</a>
+        <a href="{% url 'booking_manage' %}">Bookings Details</a>
+        <a href="{% url 'payment_manage' %}">Payments & Earnings</a>
+        <a href="{% url 'feedback_manage' %}">Feedback</a>
+        <a href="{% url 'report' %}">Reports Session</a>
+        
+</div>
+
+<!-- Main Content -->
+<div class="main">
+    <div class="top-bar">
+        <h2>Booking Management</h2>
+        <button class="logout">Logout</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <select>
+            <option>All Stations</option>
+            <option>ElectraSpot Central</option>
+            <option>Green Power Station</option>
+            <option>Tata Power Station</option>
+        </select>
+
+        <select>
+            <option>All Status</option>
+            <option>Confirmed</option>
+            <option>Pending</option>
+            <option>Cancelled</option>
+        </select>
+
+        <input type="date">
+    </div>
+
+    <!-- Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>User Name</th>
+                <th>Station</th>
+                <th>Date</th>
+                <th>Time Slot</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>B301</td>
+                <td>Rahul Sharma</td>
+                <td>ElectraSpot Central</td>
+                <td>18 Sep 2025</td>
+                <td>10:00 - 11:00</td>
+                <td class="confirmed">Confirmed</td>
+                <td>
+                    <button class="view">View</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B302</td>
+                <td>Anita Verma</td>
+                <td>Green Power Station</td>
+                <td>18 Sep 2025</td>
+                <td>12:00 - 01:00</td>
+                <td class="pending">Pending</td>
+                <td>
+                    <button class="view">View</button>
+                    <button class="cancel">Cancel</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B303</td>
+                <td>Amit Patel</td>
+                <td>Tata Power Station</td>
+                <td>19 Sep 2025</td>
+                <td>03:00 - 04:00</td>
+                <td class="cancelled">Cancelled</td>
+                <td>—</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</div>
+</body>
+</html>

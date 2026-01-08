@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select Slot | ElectraSpot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #020617, #064e3b);
+      padding: 25px;
+    }
+
+    .box {
+      background: white;
+      max-width: 700px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .slot {
+      border: 1px solid #ccc;
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slot span {
+      font-weight: bold;
+    }
+
+    button {
+      padding: 6px 14px;
+      background: #198754;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #157347;
+    }
+  </style>
+</head>
+<body>
+
+{% comment %} <script>
+/* Page protection */
+if(!localStorage.getItem("stationSelected")){
+  alert("Please view price first");
+  window.location.href = "view_price.html";
+}
+</script> {% endcomment %}
+
+<div class="box">
+  <h2>Select Available Slot</h2>
+  <p><b>Station:</b> <span id="stationName"></span></p>
+
+  <div class="slot">
+    <span>10:00 AM – 11:00 AM</span>
+    <button onclick="selectSlot('10:00 AM - 11:00 AM')">Select</button>
+  </div>
+
+  <div class="slot">
+    <span>11:00 AM – 12:00 PM</span>
+    <button onclick="selectSlot('11:00 AM - 12:00 PM')">Select</button>
+  </div>
+
+  <div class="slot">
+    <span>02:00 PM – 03:00 PM</span>
+    <button onclick="selectSlot('02:00 PM - 03:00 PM')">Select</button>
+  </div>
+
+  <div class="slot">
+    <span>04:00 PM – 05:00 PM</span>
+    <button onclick="selectSlot('04:00 PM - 05:00 PM')">Select</button>
+  </div>
+</div>
+
+ <script>
+document.getElementById("stationName").innerText =
+  localStorage.getItem("stationName");
+
+function selectSlot(time){
+  localStorage.setItem("slotSelected","true");
+  localStorage.setItem("slotTime", time);
+  localStorage.setItem("slotDate","20-12-2025"); // example date
+
+  alert("Slot selected successfully");
+  window.location.href = "{% url 'd_amount' %}"; // Deposit page
+  //"{% url 'e_wallet' %}";
+}
+</script> 
+
+</body>
+</html>
